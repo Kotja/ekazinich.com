@@ -75,33 +75,33 @@ const CASE_TITLE_LINES = {
   'Custom Configurator: Instant Quotes': ['Custom', 'Configurator:', 'Instant Quotes'],
 };
 
-const PhoneFace = ({ phone, className, loading }) => {
-  if (!phone.frame) {
-    return (
-      <img
-        src={phone.src}
-        alt={phone.alt}
-        width={phone.width}
-        height={phone.height}
-        loading={loading}
-        className={`hero-phone ${className}`}
-      />
-    );
-  }
-
-  return (
-    <span className={`hero-phone hero-phone-shell ${className}`}>
-      <img
-        src={phone.src}
-        alt={phone.alt}
-        width={phone.width}
-        height={phone.height}
-        loading={loading}
-        className="hero-phone-screen"
-      />
-    </span>
-  );
-};
+const PhoneFace = ({ phone, className, loading }) => (
+  <span className={`hero-phone-motion ${className}`}>
+    {phone.frame ? (
+      <span className="hero-phone hero-phone-shell">
+        <img
+          src={phone.src}
+          alt={phone.alt}
+          width={phone.width}
+          height={phone.height}
+          loading={loading}
+          className="hero-phone-screen"
+        />
+      </span>
+    ) : (
+      <span className="hero-phone-clip">
+        <img
+          src={phone.src}
+          alt={phone.alt}
+          width={phone.width}
+          height={phone.height}
+          loading={loading}
+          className="hero-phone"
+        />
+      </span>
+    )}
+  </span>
+);
 
 const HeroCard = ({ proj, idx, isWandering }) => {
   const videoRef = useRef(null);

@@ -29,7 +29,8 @@ const projectPath = (project) =>
     .trim()
     .replace(/\s+/g, '-')}`;
 
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const keepSentenceEnd = (text) => {
   if (typeof text !== 'string') return text;
