@@ -575,7 +575,7 @@ export const PROJECTS = [
     title: 'Visa Rights & Workforce Matching Platform',
     subtitle: 'Reducing friction in short-term contract work and visa rights management',
     desc: 'A workforce-matching product for high-skilled international professionals and employers covering parental or sick leave — making work-rights duration visible, and handovers structured, so neither side is guessing.',
-    tags: ['Product Design', 'Hackathon', 'Accessibility'],
+    tags: ['In Progress', 'Product Design', 'Hackathon', 'Accessibility'],
     challenge:
       'High-skilled international professionals face unnecessary friction and anxiety tracking work rights, while employers struggle to manage smooth short-term contract handovers. Visa conditions are dense, time-bound, and easy to misread. Leave coverage is urgent. The result is cognitive stress at the exact moment both sides need clarity.',
     role: 'Lead Product Designer / Co-founder. 1st Place Winner at the Cremorne Digital Hub Vibe-a-thon. Responsible for product direction, interaction design, and rapid concept validation under hackathon constraints.',
