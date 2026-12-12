@@ -4,6 +4,7 @@ import { Link, Routes, Route, useLocation } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import Home from './pages/Home';
 import ProjectDetail from './pages/ProjectDetail';
+import LayoutCompare from './pages/LayoutCompare';
 import OnboardingModal from './components/OnboardingModal';
 import MiniChat from './components/MiniChat';
 import { ChatProvider } from './components/ChatContext';
@@ -24,6 +25,7 @@ const AppContent = () => {
   const location = useLocation();
 
   const isProjectPage = location.pathname.startsWith('/projects/');
+  const isLayoutLab = location.pathname === '/layouts';
 
   // --- HELPER: THEME ENGINE ---
   const isWandering = mode === 'wandering';
@@ -108,7 +110,7 @@ const AppContent = () => {
 
   return (
     <div
-      className={`min-h-[100dvh] ${modeSettling ? 'mode-settling' : ''} ${theme.bg} ${theme.text} font-sans overflow-x-hidden selection:bg-yellow-500 selection:text-charcoal pb-28 md:pt-20 ${isProjectPage ? 'is-project pt-20 md:pb-24' : 'md:pb-0'} ${isWandering ? 'mode-wandering' : 'mode-impact'}`}
+      className={`min-h-[100dvh] ${modeSettling ? 'mode-settling' : ''} ${theme.bg} ${theme.text} font-sans overflow-x-hidden selection:bg-yellow-500 selection:text-charcoal ${isLayoutLab ? 'is-layout-lab pb-12' : 'pb-28'} md:pt-20 ${isProjectPage ? 'is-project pt-20 md:pb-24' : 'md:pb-0'} ${isWandering ? 'mode-wandering' : 'mode-impact'}`}
     >
       <a
         href="#main-content"
@@ -220,13 +222,14 @@ const AppContent = () => {
       <main id="main-content">
         <Routes>
           <Route path="/" element={<Home mode={mode} />} />
+          <Route path="/layouts" element={<LayoutCompare />} />
           <Route path="/projects/:slug" element={<ProjectDetail mode={mode} />} />
         </Routes>
       </main>
 
-      <MiniChat mode={mode} />
+      {!isLayoutLab && <MiniChat mode={mode} />}
 
-      <OnboardingModal onVisibilityChange={setIsOnboardingVisible} />
+      {!isLayoutLab && <OnboardingModal onVisibilityChange={setIsOnboardingVisible} />}
     </div>
   );
 };

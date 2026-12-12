@@ -1242,6 +1242,22 @@ h3.text-sm {
   container-type: inline-size;
 }
 
+/* B2B challenge phone stays at the desktop quarter-column, including tablet and mobile.
+   17.25rem is max-w-6xl content (72rem − 3rem padding) ÷ 4. */
+.b2b-challenge-figure {
+  width: min(100%, 17.25rem);
+  margin-inline: auto;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .b2b-challenge-figure {
+    width: 25%;
+    max-width: 17.25rem;
+    margin-inline: 0;
+  }
+}
+
 @media (min-width: 768px) {
   .challenge-split {
     align-items: center;

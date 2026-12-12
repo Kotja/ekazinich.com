@@ -1352,7 +1352,7 @@ const ProjectDetail = ({ mode }) => {
                     project.id === 3
                       ? 'challenge-split__figure'
                       : project.id === 1
-                        ? 'md:w-1/4 md:flex-shrink-0'
+                        ? 'b2b-challenge-figure'
                         : 'md:w-1/2 md:flex-shrink-0'
                   }
                 >
