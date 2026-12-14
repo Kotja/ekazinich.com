@@ -1,10 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
 import cvFile from '../assets/Katerina (Eka) Zinich Product designer CV.pdf';
 import { Check, Copy, Linkedin, Mail, ArrowRight, AlertCircle, X, Download } from 'lucide-react';
 import profileImage from '../assets/profile.webp';
-import { PROJECTS } from '../data/projects';
 import emailjs from '@emailjs/browser';
+import { HonestProjectScreen } from './BentoTryouts';
 import AskChat from '../components/AskChat';
 import { getTheme } from '../theme';
 
@@ -33,156 +32,6 @@ function useSoftMode(mode) {
   return { shown, dim };
 }
 
-function HeroLines({ words, intro = false }) {
-  return (
-    <h1 className="font-serif hero-display">
-      {words.map((word, i) => (
-        <span
-          key={word}
-          className={`block${intro ? ' opacity-0 animate-fade-word-in' : ''}`}
-          style={intro ? { '--word-delay': `${i * 80}ms` } : undefined}
-        >
-          {word}
-        </span>
-      ))}
-    </h1>
-  );
-}
-
-const projectPath = (project) =>
-  `/projects/${project.title
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, '')
-    .trim()
-    .replace(/\s+/g, '-')}`;
-
-// --- SUB-COMPONENT: PROJECT ITEM ---
-// Fixed 3-line titles — no orphan / hangover letters
-const CASE_TITLE_LINES = {
-  'Brand Scaling & Client Acquisition Platform': [
-    'Brand Scaling &',
-    'Client Acquisition',
-    'Platform',
-  ],
-  'Behavioural Product Strategy in Job Search': [
-    'Behavioural',
-    'Product Strategy',
-    'In Job Search',
-  ],
-  'Optimising B2B Workflow & Retention': ['Optimising B2B', 'Workflow &', 'Retention'],
-  'Service Automation: Zero-Touch Model': ['Service', 'Automation:', 'Zero-Touch Model'],
-  'Visa Rights & Workforce Matching Platform': ['Visa Rights &', 'Workforce', 'Matching'],
-  'Custom Configurator: Instant Quotes': ['Custom', 'Configurator:', 'Instant Quotes'],
-};
-
-const PhoneFace = ({ phone, className, loading }) => (
-  <span className={`hero-phone-motion ${className}`}>
-    {phone.frame ? (
-      <span className="hero-phone hero-phone-shell">
-        <img
-          src={phone.src}
-          alt={phone.alt}
-          width={phone.width}
-          height={phone.height}
-          loading={loading}
-          className="hero-phone-screen"
-        />
-      </span>
-    ) : (
-      <span className="hero-phone-clip">
-        <img
-          src={phone.src}
-          alt={phone.alt}
-          width={phone.width}
-          height={phone.height}
-          loading={loading}
-          className="hero-phone"
-        />
-      </span>
-    )}
-  </span>
-);
-
-const HeroCard = ({ proj, idx, isWandering }) => {
-  const videoRef = useRef(null);
-  const titleLines = CASE_TITLE_LINES[proj.title] || [proj.title];
-  const side = idx % 2 === 0 ? 'hero-card-left' : 'hero-card-right';
-  const clip = proj.heroVideo || proj.video;
-  const phones = proj.heroPhones;
-  const cover = proj.heroScreen || proj.images?.[0];
-
-  const playClip = () => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    videoRef.current?.play().catch(() => {});
-  };
-
-  const resetClip = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.pause();
-    video.currentTime = 0;
-  };
-
-  return (
-    <Link
-      to={projectPath(proj)}
-      className={`hero-card ${side} group`}
-      onMouseEnter={playClip}
-      onMouseLeave={resetClip}
-      onFocus={playClip}
-      onBlur={resetClip}
-    >
-      {phones?.length >= 2 ? (
-        <span className="hero-phone-stage">
-          <span className="hero-phone-second-wrap">
-            <PhoneFace phone={phones[1]} className="hero-phone-second" />
-          </span>
-          <PhoneFace
-            phone={phones[0]}
-            className="hero-phone-first"
-            loading={idx > 1 ? 'lazy' : 'eager'}
-          />
-        </span>
-      ) : (
-        <span className={`hero-screen${proj.heroFrame === 'wide' ? ' hero-screen-wide' : ''}`}>
-          <span className="hero-screen-track">
-            {cover && (
-              <img
-                src={cover}
-                alt=""
-                width="800"
-                height="500"
-                loading={idx > 1 ? 'lazy' : 'eager'}
-                className={`hero-screen-still${proj.placeholder ? ' is-placeholder' : ''}${proj.heroFit === 'contain' || proj.heroScreenFit === 'contain' ? ' is-contain' : ''}`}
-              />
-            )}
-          </span>
-          {clip ? (
-            <video
-              ref={videoRef}
-              className="hero-screen-video"
-              src={clip}
-              poster={cover}
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              aria-hidden="true"
-            />
-          ) : null}
-        </span>
-      )}
-      <span
-        className={`hero-card-copy transition-colors duration-50 group-hover:text-red-500 group-focus-visible:text-red-500 ${isWandering ? 'text-cream' : 'text-charcoal'}`}
-      >
-        {titleLines.map((line) => (
-          <span key={line}>{line}</span>
-        ))}
-      </span>
-    </Link>
-  );
-};
-
 const Home = ({ mode }) => {
   const [emailCopied, setEmailCopied] = useState(false);
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
@@ -195,33 +44,12 @@ const Home = ({ mode }) => {
   const messageRef = useRef(null);
   const cvDialogRef = useRef(null);
   const cvCloseRef = useRef(null);
-  const heroProjects = [...PROJECTS];
-  const swapHeroSlots = (firstId, secondId) => {
-    const first = heroProjects.findIndex((p) => p.id === firstId);
-    const second = heroProjects.findIndex((p) => p.id === secondId);
-    if (first === -1 || second === -1) return;
-    [heroProjects[first], heroProjects[second]] = [heroProjects[second], heroProjects[first]];
-  };
-  swapHeroSlots(3, 6);
-  swapHeroSlots(0, 5);
 
   // --- THEME ENGINE ---
   const isWandering = mode === 'wandering';
   const theme = getTheme(mode);
   const { shown: shownMode, dim: modeDim } = useSoftMode(mode);
   const shownWandering = shownMode === 'wandering';
-  const [heroIntro, setHeroIntro] = useState(true);
-
-  useEffect(() => {
-    const id = window.setTimeout(() => setHeroIntro(false), 480);
-    return () => window.clearTimeout(id);
-  }, []);
-
-  useEffect(() => {
-    if (mode === shownMode) return undefined;
-    const id = window.setTimeout(() => setHeroIntro(false), 0);
-    return () => window.clearTimeout(id);
-  }, [mode, shownMode]);
 
   useEffect(() => {
     if (!showCV) return undefined;
@@ -257,11 +85,6 @@ const Home = ({ mode }) => {
       if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
     };
   }, [showCV]);
-
-  const heroWords = {
-    hr: ['Clarity.', 'Precision.', 'Impact.'],
-    wandering: ['Canvas.', 'Perspective.', 'Insights.'],
-  };
 
   const copyEmail = async () => {
     try {
@@ -354,46 +177,8 @@ const Home = ({ mode }) => {
     <>
       {/* ================= HOME VIEW ================= */}
 
-      <section
-        id="project-section"
-        className="min-h-[100dvh] w-full flex flex-col min-[1440px]:block relative pt-20 md:pt-10 max-w-screen-2xl mx-auto"
-      >
-        {/* Hero text: stacked until xl, then the centre of the ring */}
-        <div className="hero-ring-copy w-full flex flex-col justify-center px-6 md:px-16 relative z-20 overflow-visible">
-          <div
-            className={`hero-mode-swap${isWandering ? ' is-indepth' : ''} pr-4 min-[1440px]:pr-0`}
-          >
-            <div className="hero-mode-swap__set" data-set="hr" aria-hidden={isWandering}>
-              <HeroLines words={heroWords.hr} intro={heroIntro && !isWandering} />
-            </div>
-            <div className="hero-mode-swap__set" data-set="wandering" aria-hidden={!isWandering}>
-              <HeroLines words={heroWords.wandering} />
-            </div>
-          </div>
-
-          <p
-            className={`hero-tagline mt-3 md:mt-4 min-[1440px]:mt-3 font-sans text-xs md:text-sm tracking-widest uppercase font-medium ${theme.subText}`}
-          >
-            Strategic design that works for the user and the bottom line.
-          </p>
-        </div>
-
-        {/* Product screens around the hero. Titles sit beside the cards — no title blocks. */}
-        <div className="w-full min-[1440px]:contents grid grid-cols-1 md:grid-cols-2 gap-10 px-6 md:px-12 py-8 relative z-20 mt-10 min-[1440px]:mt-0 content-center justify-items-center">
-          {heroProjects.map((proj, idx) => (
-            <div
-              key={proj.id}
-              className={`hero-card-slot hero-card-slot-${idx} flex justify-center`}
-            >
-              <HeroCard proj={proj} idx={idx} isWandering={isWandering} />
-            </div>
-          ))}
-        </div>
-
-        {/* Wandering Decorations */}
-        <div
-          className={`absolute inset-0 pointer-events-none transition-opacity duration-1000 ${mode === 'wandering' ? 'opacity-100' : 'opacity-0'}`}
-        ></div>
+      <section id="project-section" className="project-board" aria-label="Projects">
+        <HonestProjectScreen wandering={isWandering} />
       </section>
 
       {/* About Section */}

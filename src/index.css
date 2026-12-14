@@ -220,7 +220,8 @@
 .bauhaus-circle,
 .bauhaus-dot,
 .mode-toggle__track,
-.mode-toggle__thumb {
+.mode-toggle__thumb,
+.try-filter {
   border-radius: 999px !important;
 }
 
@@ -905,25 +906,35 @@ h6 {
 
 @media (hover: hover) and (pointer: fine) {
   .hero-card:hover .hero-screen-still,
-  .hero-card:focus-visible .hero-screen-still {
+  .hero-card:focus-visible .hero-screen-still,
+  .try-card:hover .hero-screen-still,
+  .try-card:focus-visible .hero-screen-still {
     filter: grayscale(0);
   }
 
   .hero-card:hover .hero-phone:not(.hero-phone-shell),
   .hero-card:focus-visible .hero-phone:not(.hero-phone-shell),
   .hero-card:hover .hero-phone-screen,
-  .hero-card:focus-visible .hero-phone-screen {
+  .hero-card:focus-visible .hero-phone-screen,
+  .try-card:hover .hero-phone:not(.hero-phone-shell),
+  .try-card:focus-visible .hero-phone:not(.hero-phone-shell),
+  .try-card:hover .hero-phone-screen,
+  .try-card:focus-visible .hero-phone-screen {
     filter: grayscale(0);
   }
 
   .hero-card:hover .hero-screen-video,
-  .hero-card:focus-visible .hero-screen-video {
+  .hero-card:focus-visible .hero-screen-video,
+  .try-card:hover .hero-screen-video,
+  .try-card:focus-visible .hero-screen-video {
     opacity: 1;
   }
 }
 
 .hero-card:hover .hero-screen,
-.hero-card:focus-visible .hero-screen {
+.hero-card:focus-visible .hero-screen,
+.try-card:hover .hero-screen,
+.try-card:focus-visible .hero-screen {
   transform: translateY(-6px);
   box-shadow:
     0 14px 22px rgba(0, 0, 0, 0.08),
@@ -984,6 +995,21 @@ h6 {
   clip-path: inset(0 round 18px);
   filter: grayscale(1);
   transition: filter 500ms ease;
+}
+
+/* Behavioural Strategy screens: rounder than the shared clip so they match the B2B phone corners. */
+.try-media.is-frame-radius .hero-phone-motion:has(.hero-phone-clip),
+.try-media.is-frame-radius .hero-phone-clip {
+  border-radius: 28px !important;
+}
+
+.try-media.is-frame-radius .hero-phone-clip,
+.try-media.is-frame-radius .hero-phone:not(.hero-phone-shell) {
+  clip-path: inset(0 round 28px);
+}
+
+.try-media.is-frame-radius .hero-phone:not(.hero-phone-shell) {
+  object-fit: cover;
 }
 
 .hero-phone-shell {
@@ -1054,26 +1080,37 @@ h6 {
 }
 
 .hero-card:hover .hero-phone-stage,
-.hero-card:focus-visible .hero-phone-stage {
+.hero-card:focus-visible .hero-phone-stage,
+.try-card:hover .hero-phone-stage,
+.try-card:focus-visible .hero-phone-stage {
   transform: translateY(-6px);
 }
 
 /* Same lean on phone, tablet, and desktop. The second screen stays under the first. */
 .hero-card:hover .hero-phone-first,
 .hero-card:focus-visible .hero-phone-first,
-.hero-card:active .hero-phone-first {
+.hero-card:active .hero-phone-first,
+.try-card:hover .hero-phone-first,
+.try-card:focus-visible .hero-phone-first,
+.try-card:active .hero-phone-first {
   transform: translateX(-2%) rotate(-1deg);
 }
 
 .hero-card:hover .hero-phone-second-wrap,
 .hero-card:focus-visible .hero-phone-second-wrap,
-.hero-card:active .hero-phone-second-wrap {
+.hero-card:active .hero-phone-second-wrap,
+.try-card:hover .hero-phone-second-wrap,
+.try-card:focus-visible .hero-phone-second-wrap,
+.try-card:active .hero-phone-second-wrap {
   transform: translateX(14%);
 }
 
 .hero-card:hover .hero-phone-second,
 .hero-card:focus-visible .hero-phone-second,
-.hero-card:active .hero-phone-second {
+.hero-card:active .hero-phone-second,
+.try-card:hover .hero-phone-second,
+.try-card:focus-visible .hero-phone-second,
+.try-card:active .hero-phone-second {
   transform: rotate(35deg);
 }
 
@@ -1092,7 +1129,16 @@ h6 {
   .hero-card:active .hero-phone-second,
   .hero-card:hover .hero-phone-second-wrap,
   .hero-card:focus-visible .hero-phone-second-wrap,
-  .hero-card:active .hero-phone-second-wrap {
+  .hero-card:active .hero-phone-second-wrap,
+  .try-card:hover .hero-phone-first,
+  .try-card:focus-visible .hero-phone-first,
+  .try-card:active .hero-phone-first,
+  .try-card:hover .hero-phone-second,
+  .try-card:focus-visible .hero-phone-second,
+  .try-card:active .hero-phone-second,
+  .try-card:hover .hero-phone-second-wrap,
+  .try-card:focus-visible .hero-phone-second-wrap,
+  .try-card:active .hero-phone-second-wrap {
     transform: none;
   }
 }

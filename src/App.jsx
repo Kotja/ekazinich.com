@@ -5,6 +5,7 @@ import { ArrowLeft } from 'lucide-react';
 import Home from './pages/Home';
 import ProjectDetail from './pages/ProjectDetail';
 import LayoutCompare from './pages/LayoutCompare';
+import BentoTryouts from './pages/BentoTryouts';
 import OnboardingModal from './components/OnboardingModal';
 import MiniChat from './components/MiniChat';
 import { ChatProvider } from './components/ChatContext';
@@ -26,6 +27,8 @@ const AppContent = () => {
 
   const isProjectPage = location.pathname.startsWith('/projects/');
   const isLayoutLab = location.pathname === '/layouts';
+  const isTryout = location.pathname === '/tryouts';
+  const isQuietLab = isLayoutLab || isTryout;
 
   // --- HELPER: THEME ENGINE ---
   const isWandering = mode === 'wandering';
@@ -110,7 +113,7 @@ const AppContent = () => {
 
   return (
     <div
-      className={`min-h-[100dvh] ${modeSettling ? 'mode-settling' : ''} ${theme.bg} ${theme.text} font-sans overflow-x-hidden selection:bg-yellow-500 selection:text-charcoal ${isLayoutLab ? 'is-layout-lab pb-12' : 'pb-28'} md:pt-20 ${isProjectPage ? 'is-project pt-20 md:pb-24' : 'md:pb-0'} ${isWandering ? 'mode-wandering' : 'mode-impact'}`}
+      className={`min-h-[100dvh] ${modeSettling ? 'mode-settling' : ''} ${theme.bg} ${theme.text} font-sans overflow-x-hidden selection:bg-yellow-500 selection:text-charcoal ${isLayoutLab ? 'is-layout-lab pb-12' : ''} ${isTryout ? 'is-tryout' : ''} ${isQuietLab ? '' : 'pb-28'} md:pt-20 ${isProjectPage ? 'is-project pt-20 md:pb-24' : 'md:pb-0'} ${isWandering ? 'mode-wandering' : 'mode-impact'}`}
     >
       <a
         href="#main-content"
@@ -223,13 +226,14 @@ const AppContent = () => {
         <Routes>
           <Route path="/" element={<Home mode={mode} />} />
           <Route path="/layouts" element={<LayoutCompare />} />
+          <Route path="/tryouts" element={<BentoTryouts />} />
           <Route path="/projects/:slug" element={<ProjectDetail mode={mode} />} />
         </Routes>
       </main>
 
-      {!isLayoutLab && <MiniChat mode={mode} />}
+      {!isQuietLab && <MiniChat mode={mode} />}
 
-      {!isLayoutLab && <OnboardingModal onVisibilityChange={setIsOnboardingVisible} />}
+      {!isQuietLab && <OnboardingModal onVisibilityChange={setIsOnboardingVisible} />}
     </div>
   );
 };

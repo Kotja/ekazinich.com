@@ -1089,7 +1089,7 @@ const BrandChallengeFrame = ({ src, isWandering }) => {
         {CHALLENGE_NOTES.map((note) => (
           <span
             key={note.text}
-            className="font-architects absolute flex items-center justify-center text-center whitespace-pre-line"
+            className="font-architects absolute flex items-center justify-start text-left whitespace-pre-line"
             style={{
               left: note.left,
               top: note.top,
@@ -1379,7 +1379,7 @@ const ProjectDetail = ({ mode }) => {
         <div className={`w-full border-y-[2px] border-accent-peach ${theme.projectSectionBg}`}>
           {isWandering ? (
             <div
-              className={`max-w-6xl mx-auto px-6 py-12 ${displayContent.roleImage ? 'grid grid-cols-1 md:grid-cols-2 gap-12 items-center' : 'text-center'}`}
+              className={`max-w-6xl mx-auto px-6 py-12 ${displayContent.roleImage ? 'grid grid-cols-1 md:grid-cols-2 gap-12 items-center' : 'text-left'}`}
             >
               {displayContent.roleImage && (
                 <div
@@ -1394,21 +1394,21 @@ const ProjectDetail = ({ mode }) => {
                 </div>
               )}
               <div
-                className={`${displayContent.roleImage ? 'order-1 md:order-2 text-left' : 'max-w-4xl mx-auto'}`}
+                className={`${displayContent.roleImage ? 'order-1 md:order-2 text-left' : 'max-w-4xl text-left'}`}
               >
                 <h3 className={`font-serif mb-4 ${theme.iconBlue}`}>My Role</h3>
                 <p
-                  className={`font-sans text-lg leading-relaxed max-w-[600px] mx-auto whitespace-pre-line ${theme.subText}`}
+                  className={`font-sans text-lg leading-relaxed max-w-[600px] text-left whitespace-pre-line ${theme.subText}`}
                 >
                   {keepSentenceEnd(displayContent.role)}
                 </p>
               </div>
             </div>
           ) : (
-            <div className="max-w-6xl mx-auto px-6 py-12 text-center">
+            <div className="max-w-6xl mx-auto px-6 py-12 text-left">
               <h3 className={`font-serif mb-4 ${theme.iconBlue}`}>My Role</h3>
               <p
-                className={`font-sans text-lg max-w-[600px] mx-auto leading-relaxed whitespace-pre-line ${theme.subText}`}
+                className={`font-sans text-lg max-w-[600px] leading-relaxed whitespace-pre-line text-left ${theme.subText}`}
               >
                 {keepSentenceEnd(displayContent.role)}
               </p>
